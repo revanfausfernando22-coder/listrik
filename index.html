@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mengenal Listrik - Website Edukatif</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.6;
+      color: #333;
+      overflow-x: hidden;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    /* Header Styles */
+    header {
+      background: linear-gradient(135deg, #0066FF 0%, #0047AB 100%);
+      color: white;
+      padding: 1.5rem 2rem;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 20px rgba(0, 102, 255, 0.3);
+    }
+
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+    }
+
+    nav a:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    /* Main Content */
+    main {
+      margin-top: 80px;
+    }
+
+    section {
+      padding: 4rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeInUp 0.8s ease forwards;
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Home Section */
+    #home {
+      background: linear-gradient(135deg, #0066FF 0%, #FF9933 100%);
+      color: white;
+      text-align: center;
+      padding: 6rem 2rem;
+      margin-top: 0;
+      border-radius: 0 0 50px 50px;
+    }
+
+    .banner-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .banner-icon {
+      font-size: 5rem;
+      margin-bottom: 1rem;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .banner-content h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .banner-content p {
+      font-size: 1.2rem;
+      line-height: 1.8;
+    }
+
+    /* Section Titles */
+    .section-title {
+      font-size: 2.5rem;
+      color: #0066FF;
+      margin-bottom: 2rem;
+      text-align: center;
+      font-weight: 700;
+      position: relative;
+      padding-bottom: 1rem;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 4px;
+      background: linear-gradient(90deg, #0066FF, #FF9933);
+      border-radius: 2px;
+    }
+
+    /* Cards */
+    .card-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .card {
+      background: white;
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 102, 255, 0.1);
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(0, 102, 255, 0.2);
+      border-color: #0066FF;
+    }
+
+    .card-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .card h3 {
+      color: #0066FF;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .card p {
+      color: #666;
+      line-height: 1.8;
+    }
+
+    /* Pengertian Section */
+    #pengertian {
+      background: linear-gradient(135deg, #f0f8ff 0%, #fff5e6 100%);
+      border-radius: 30px;
+      margin: 2rem auto;
+    }
+
+    .pengertian-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .pengertian-text h3 {
+      color: #0066FF;
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .pengertian-text p {
+      color: #555;
+      margin-bottom: 1rem;
+      line-height: 1.8;
+    }
+
+    .muatan-box {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .muatan-item {
+      flex: 1;
+      background: white;
+      padding: 1.5rem;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .muatan-item .icon {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Jenis Listrik */
+    .jenis-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .jenis-card {
+      background: white;
+      padding: 2.5rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 102, 255, 0.1);
+      border-left: 5px solid #0066FF;
+    }
+
+    .jenis-card h3 {
+      color: #0066FF;
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .jenis-card .example {
+      background: #f0f8ff;
+      padding: 1rem;
+      border-radius: 10px;
+      margin-top: 1rem;
+      font-style: italic;
+      color: #555;
+    }
+
+    /* Manfaat Section */
+    .manfaat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .manfaat-item {
+      background: linear-gradient(135deg, #0066FF 0%, #0047AB 100%);
+      color: white;
+      padding: 2rem;
+      border-radius: 20px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .manfaat-item:hover {
+      transform: scale(1.05);
+    }
+
+    .manfaat-item .icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .manfaat-item h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Bahaya Section */
+    #bahaya {
+      background: linear-gradient(135deg, #fff5e6 0%, #ffe6e6 100%);
+      border-radius: 30px;
+      margin: 2rem auto;
+    }
+
+    .warning-box {
+      background: white;
+      border-left: 5px solid #FF6B6B;
+      padding: 2rem;
+      border-radius: 15px;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 5px 15px rgba(255, 107, 107, 0.1);
+    }
+
+    .warning-box h3 {
+      color: #FF6B6B;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+    }
+
+    .warning-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .warning-list li {
+      padding: 0.8rem;
+      margin-bottom: 0.5rem;
+      background: #fff5f5;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .warning-list li::before {
+      content: '⚠️';
+      font-size: 1.2rem;
+    }
+
+    /* Percobaan Section */
+    .experiment-container {
+      background: white;
+      padding: 2.5rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 102, 255, 0.1);
+      margin-top: 2rem;
+    }
+
+    .experiment-steps {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .step-card {
+      background: #f0f8ff;
+      padding: 2rem;
+      border-radius: 15px;
+      border-left: 4px solid #0066FF;
+    }
+
+    .step-card h4 {
+      color: #0066FF;
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+    }
+
+    .step-card ol {
+      padding-left: 1.5rem;
+      color: #555;
+    }
+
+    .step-card ol li {
+      margin-bottom: 0.5rem;
+      line-height: 1.6;
+    }
+
+    /* Contact Form */
+    .contact-form {
+      max-width: 600px;
+      margin: 2rem auto;
+      background: white;
+      padding: 2.5rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 102, 255, 0.1);
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      color: #0066FF;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 1rem;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #0066FF;
+      box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.1);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .submit-btn {
+      background: linear-gradient(135deg, #0066FF 0%, #0047AB 100%);
+      color: white;
+      padding: 1rem 2.5rem;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(0, 102, 255, 0.3);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .success-message {
+      background: #d4edda;
+      color: #155724;
+      padding: 1rem;
+      border-radius: 10px;
+      margin-top: 1rem;
+      text-align: center;
+      display: none;
+    }
+
+    .success-message.show {
+      display: block;
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(135deg, #0047AB 0%, #002366 100%);
+      color: white;
+      text-align: center;
+      padding: 2rem;
+      margin-top: 4rem;
+    }
+
+    footer p {
+      font-size: 1rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .header-content {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      nav {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .banner-content h1 {
+        font-size: 2rem;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+
+      .pengertian-content,
+      .jenis-grid,
+      .experiment-steps {
+        grid-template-columns: 1fr;
+      }
+
+      .muatan-box {
+        flex-direction: column;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <header>
+   <div class="header-content">
+    <div class="logo"><span>⚡</span> <span id="judul-header">Mengenal Listrik</span>
+    </div>
+    <nav><a href="#home">Home</a> <a href="#pengertian">Pengertian</a> <a href="#jenis">Jenis Listrik</a> <a href="#manfaat">Manfaat</a> <a href="#bahaya">Bahaya</a> <a href="#percobaan">Percobaan</a> <a href="#kontak">Kontak</a>
+    </nav>
+   </div>
+  </header>
+  <main><!-- Home Section -->
+   <section id="home">
+    <div class="banner-content">
+     <div class="banner-icon">
+      💡
+     </div>
+     <h1 id="banner-judul">Energi yang Menerangi Dunia</h1>
+     <p id="banner-deskripsi">Listrik adalah sumber energi yang sangat penting dalam kehidupan modern. Dari menerangi rumah hingga menggerakkan teknologi canggih, listrik telah mengubah cara kita hidup dan bekerja setiap hari.</p>
+    </div>
+   </section><!-- Pengertian Section -->
+   <section id="pengertian">
+    <h2 class="section-title">Apa Itu Listrik?</h2>
+    <div class="pengertian-content">
+     <div class="pengertian-text">
+      <h3>Definisi Listrik</h3>
+      <p>Listrik adalah bentuk energi yang dihasilkan dari aliran muatan listrik. Energi ini dapat mengalir melalui konduktor seperti kabel tembaga dan digunakan untuk berbagai keperluan.</p>
+      <p>Listrik terbentuk dari pergerakan elektron yang bermuatan negatif dari satu atom ke atom lainnya. Ketika elektron bergerak secara teratur, terbentuklah arus listrik yang dapat kita manfaatkan.</p>
+      <div class="muatan-box">
+       <div class="muatan-item">
+        <div class="icon">
+         ➕
+        </div>
+        <h4>Muatan Positif</h4>
+        <p>Proton dalam inti atom</p>
+       </div>
+       <div class="muatan-item">
+        <div class="icon">
+         ➖
+        </div>
+        <h4>Muatan Negatif</h4>
+        <p>Elektron yang bergerak</p>
+       </div>
+      </div>
+     </div>
+     <div class="pengertian-visual">
+      <svg width="100%" height="300" viewbox="0 0 300 300"><circle cx="150" cy="150" r="80" fill="#0066FF" opacity="0.2" /> <circle cx="150" cy="150" r="60" fill="#0066FF" opacity="0.3" /> <circle cx="150" cy="150" r="40" fill="#0066FF" opacity="0.5" /> <circle cx="150" cy="150" r="20" fill="#FF9933" /> <circle cx="150" cy="80" r="8" fill="#0066FF">
+        <animatetransform attributename="transform" type="rotate" from="0 150 150" to="360 150 150" dur="3s" repeatcount="indefinite" />
+       </circle> <circle cx="220" cy="150" r="8" fill="#0066FF">
+        <animatetransform attributename="transform" type="rotate" from="0 150 150" to="360 150 150" dur="3s" repeatcount="indefinite" />
+       </circle> <circle cx="150" cy="220" r="8" fill="#0066FF">
+        <animatetransform attributename="transform" type="rotate" from="0 150 150" to="360 150 150" dur="3s" repeatcount="indefinite" />
+       </circle> <circle cx="80" cy="150" r="8" fill="#0066FF">
+        <animatetransform attributename="transform" type="rotate" from="0 150 150" to="360 150 150" dur="3s" repeatcount="indefinite" />
+       </circle>
+      </svg>
+     </div>
+    </div>
+   </section><!-- Jenis Listrik Section -->
+   <section id="jenis">
+    <h2 class="section-title">Jenis-Jenis Listrik</h2>
+    <div class="jenis-grid">
+     <div class="jenis-card">
+      <h3><span>⚡</span> Listrik Statis</h3>
+      <p>Listrik statis adalah listrik yang tidak mengalir atau diam pada suatu tempat. Terjadi karena adanya perpindahan elektron dari satu benda ke benda lain melalui gesekan.</p>
+      <div class="example"><strong>Contoh:</strong> Rambut yang berdiri saat didekatkan dengan penggaris plastik yang digosok, petir di langit, atau percikan api saat melepas pakaian berbahan sintetis.
+      </div>
+     </div>
+     <div class="jenis-card">
+      <h3><span>🔋</span> Listrik Dinamis</h3>
+      <p>Listrik dinamis adalah listrik yang mengalir atau bergerak melalui penghantar. Aliran ini terjadi karena adanya beda potensial antara dua titik dalam rangkaian listrik.</p>
+      <div class="example"><strong>Contoh:</strong> Arus listrik dari baterai yang menyalakan lampu senter, listrik PLN yang mengalir di rumah, atau arus listrik pada perangkat elektronik.
+      </div>
+     </div>
+    </div>
+   </section><!-- Manfaat Section -->
+   <section id="manfaat">
+    <h2 class="section-title">Manfaat Listrik dalam Kehidupan</h2>
+    <div class="manfaat-grid">
+     <div class="manfaat-item">
+      <div class="icon">
+       💡
+      </div>
+      <h3>Penerangan</h3>
+      <p>Menerangi rumah, jalan, dan tempat kerja di malam hari</p>
+     </div>
+     <div class="manfaat-item">
+      <div class="icon">
+       🏠
+      </div>
+      <h3>Alat Rumah Tangga</h3>
+      <p>Mengoperasikan kulkas, AC, mesin cuci, dan peralatan lainnya</p>
+     </div>
+     <div class="manfaat-item">
+      <div class="icon">
+       📱
+      </div>
+      <h3>Komunikasi</h3>
+      <p>Menghubungkan orang melalui telepon, internet, dan media sosial</p>
+     </div>
+     <div class="manfaat-item">
+      <div class="icon">
+       🚄
+      </div>
+      <h3>Transportasi</h3>
+      <p>Menggerakkan kereta listrik, mobil listrik, dan kendaraan modern</p>
+     </div>
+     <div class="manfaat-item">
+      <div class="icon">
+       🏭
+      </div>
+      <h3>Industri</h3>
+      <p>Menjalankan mesin-mesin produksi dan pabrik</p>
+     </div>
+    </div>
+   </section><!-- Bahaya Section -->
+   <section id="bahaya">
+    <h2 class="section-title">Bahaya Listrik &amp; Keamanan</h2>
+    <div class="warning-box">
+     <h3><span>⚠️</span> Peringatan Penting!</h3>
+     <p>Listrik sangat bermanfaat, tetapi juga berbahaya jika tidak digunakan dengan benar. Berikut adalah hal-hal yang harus diperhatikan:</p>
+     <ul class="warning-list">
+      <li>Jangan pernah menyentuh kabel listrik yang terbuka atau terkelupas</li>
+      <li>Gunakan stopkontak dengan benar dan jangan memasukkan benda logam</li>
+      <li>Matikan peralatan listrik saat tidak digunakan</li>
+      <li>Jangan menggunakan peralatan listrik dengan tangan basah</li>
+      <li>Cabut steker dari stopkontak saat hujan dan petir</li>
+      <li>Jangan membebani satu stopkontak dengan terlalu banyak peralatan</li>
+      <li>Panggil teknisi profesional untuk perbaikan instalasi listrik</li>
+      <li>Pastikan rumah memiliki sistem pembumian (grounding) yang baik</li>
+     </ul>
+    </div>
+   </section><!-- Percobaan Section -->
+   <section id="percobaan">
+    <h2 class="section-title">Percobaan Sederhana</h2>
+    <div class="experiment-container">
+     <p style="text-align: center; color: #555; margin-bottom: 2rem;">Berikut adalah dua percobaan sederhana yang dapat dilakukan untuk memahami konsep rangkaian listrik:</p>
+     <div class="experiment-steps">
+      <div class="step-card">
+       <h4>🔗 Rangkaian Seri</h4>
+       <p><strong>Alat dan Bahan:</strong></p>
+       <ul>
+        <li>2 baterai 1.5V</li>
+        <li>2-3 lampu LED kecil</li>
+        <li>Kabel penghubung</li>
+       </ul>
+       <p><strong>Langkah-langkah:</strong></p>
+       <ol>
+        <li>Hubungkan kutub positif baterai ke lampu pertama</li>
+        <li>Hubungkan lampu pertama ke lampu kedua secara berurutan</li>
+        <li>Hubungkan lampu terakhir ke kutub negatif baterai</li>
+        <li>Amati: Semua lampu menyala dengan kecerahan sama</li>
+        <li>Jika satu lampu dilepas, semua lampu akan mati</li>
+       </ol>
+      </div>
+      <div class="step-card">
+       <h4>🔀 Rangkaian Paralel</h4>
+       <p><strong>Alat dan Bahan:</strong></p>
+       <ul>
+        <li>2 baterai 1.5V</li>
+        <li>2-3 lampu LED kecil</li>
+        <li>Kabel penghubung</li>
+       </ul>
+       <p><strong>Langkah-langkah:</strong></p>
+       <ol>
+        <li>Hubungkan kutub positif baterai ke semua lampu sekaligus</li>
+        <li>Hubungkan semua lampu ke kutub negatif baterai</li>
+        <li>Amati: Semua lampu menyala lebih terang</li>
+        <li>Jika satu lampu dilepas, lampu lain tetap menyala</li>
+        <li>Rangkaian ini lebih efisien dan banyak digunakan di rumah</li>
+       </ol>
+      </div>
+     </div>
+    </div>
+   </section><!-- Kontak Section -->
+   <section id="kontak">
+    <h2 class="section-title">Hubungi Kami</h2>
+    <div class="contact-form">
+     <form id="contactForm">
+      <div class="form-group"><label for="nama">Nama Lengkap</label> <input type="text" id="nama" name="nama" required placeholder="Masukkan nama Anda">
+      </div>
+      <div class="form-group"><label for="email">Email</label> <input type="email" id="email" name="email" required placeholder="contoh@email.com">
+      </div>
+      <div class="form-group"><label for="pesan">Pesan</label> <textarea id="pesan" name="pesan" required placeholder="Tulis pesan Anda di sini..."></textarea>
+      </div><button type="submit" class="submit-btn" id="submitBtn"> <span id="btnText">Kirim Pesan</span> </button>
+      <div class="success-message" id="successMessage">
+       ✅ Pesan Anda berhasil dikirim! Terima kasih telah menghubungi kami.
+      </div>
+     </form>
+    </div>
+   </section>
+  </main>
+  <footer>
+   <p id="footer-text">© 2025 Mutu – Semua Hak Dilindungi.</p>
+  </footer>
+  <script>
+    // Default Config
+    const defaultConfig = {
+      judul_utama: "Mengenal Listrik",
+      banner_judul: "Energi yang Menerangi Dunia",
+      banner_deskripsi: "Listrik adalah sumber energi yang sangat penting dalam kehidupan modern. Dari menerangi rumah hingga menggerakkan teknologi canggih, listrik telah mengubah cara kita hidup dan bekerja setiap hari.",
+      footer_text: "© 2025 Mutu – Semua Hak Dilindungi.",
+      background_color: "#ffffff",
+      primary_color: "#0066FF",
+      secondary_color: "#FF9933",
+      text_color: "#333333",
+      surface_color: "#f0f8ff"
+    };
+
+    // Element SDK Implementation
+    async function onConfigChange(config) {
+      const judulHeader = document.getElementById('judul-header');
+      const bannerJudul = document.getElementById('banner-judul');
+      const bannerDeskripsi = document.getElementById('banner-deskripsi');
+      const footerText = document.getElementById('footer-text');
+
+      if (judulHeader) judulHeader.textContent = config.judul_utama || defaultConfig.judul_utama;
+      if (bannerJudul) bannerJudul.textContent = config.banner_judul || defaultConfig.banner_judul;
+      if (bannerDeskripsi) bannerDeskripsi.textContent = config.banner_deskripsi || defaultConfig.banner_deskripsi;
+      if (footerText) footerText.textContent = config.footer_text || defaultConfig.footer_text;
+
+      // Apply colors
+      const backgroundColor = config.background_color || defaultConfig.background_color;
+      const primaryColor = config.primary_color || defaultConfig.primary_color;
+      const secondaryColor = config.secondary_color || defaultConfig.secondary_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const surfaceColor = config.surface_color || defaultConfig.surface_color;
+
+      document.body.style.backgroundColor = backgroundColor;
+      document.body.style.color = textColor;
+
+      // Update primary color elements
+      const primaryElements = document.querySelectorAll('.section-title, .card h3, .pengertian-text h3, .jenis-card h3, .form-group label');
+      primaryElements.forEach(el => el.style.color = primaryColor);
+
+      // Update surface color
+      const surfaceElements = document.querySelectorAll('#pengertian, .muatan-item, .step-card');
+      surfaceElements.forEach(el => el.style.backgroundColor = surfaceColor);
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => {
+              config.background_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ background_color: value });
+            }
+          },
+          {
+            get: () => config.surface_color || defaultConfig.surface_color,
+            set: (value) => {
+              config.surface_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ surface_color: value });
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => config.primary_color || defaultConfig.primary_color,
+            set: (value) => {
+              config.primary_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ primary_color: value });
+            }
+          },
+          {
+            get: () => config.secondary_color || defaultConfig.secondary_color,
+            set: (value) => {
+              config.secondary_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ secondary_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ["judul_utama", config.judul_utama || defaultConfig.judul_utama],
+        ["banner_judul", config.banner_judul || defaultConfig.banner_judul],
+        ["banner_deskripsi", config.banner_deskripsi || defaultConfig.banner_deskripsi],
+        ["footer_text", config.footer_text || defaultConfig.footer_text]
+      ]);
+    }
+
+    // Initialize Element SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+
+    // Data SDK Implementation
+    const dataHandler = {
+      onDataChanged(data) {
+        // Store data for reference if needed
+        console.log('Data updated:', data.length, 'messages');
+      }
+    };
+
+    // Initialize Data SDK
+    async function initDataSdk() {
+      if (window.dataSdk) {
+        const result = await window.dataSdk.init(dataHandler);
+        if (!result.isOk) {
+          console.error('Failed to initialize Data SDK');
+        }
+      }
+    }
+
+    // Contact Form Handler
+    document.getElementById('contactForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const submitBtn = document.getElementById('submitBtn');
+      const btnText = document.getElementById('btnText');
+      const successMessage = document.getElementById('successMessage');
+      
+      const formData = {
+        id: Date.now().toString(),
+        nama: document.getElementById('nama').value,
+        email: document.getElementById('email').value,
+        pesan: document.getElementById('pesan').value,
+        tanggal: new Date().toISOString()
+      };
+
+      // Show loading state
+      submitBtn.disabled = true;
+      btnText.textContent = 'Mengirim...';
+
+      if (window.dataSdk) {
+        const result = await window.dataSdk.create(formData);
+        
+        if (result.isOk) {
+          successMessage.classList.add('show');
+          document.getElementById('contactForm').reset();
+          
+          setTimeout(() => {
+            successMessage.classList.remove('show');
+          }, 5000);
+        } else {
+          const errorDiv = document.createElement('div');
+          errorDiv.style.cssText = 'background: #f8d7da; color: #721c24; padding: 1rem; border-radius: 10px; margin-top: 1rem; text-align: center;';
+          errorDiv.textContent = 'Terjadi kesalahan saat mengirim pesan. Silakan coba lagi.';
+          document.querySelector('.contact-form').appendChild(errorDiv);
+          
+          setTimeout(() => errorDiv.remove(), 5000);
+        }
+      }
+
+      // Reset button state
+      submitBtn.disabled = false;
+      btnText.textContent = 'Kirim Pesan';
+    });
+
+    // Smooth scroll for navigation
+    document.querySelectorAll('nav a').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Initialize on page load
+    initDataSdk();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9990b2e7414ef90e',t:'MTc2MjIyMzUyNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
